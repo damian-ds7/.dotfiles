@@ -99,6 +99,13 @@ window-rule {
 }
 
 window-rule {
+    match title="Little Zen"
+    open-floating true
+    default-column-width { fixed 1500; }
+    default-window-height { fixed 1000; }
+}
+
+window-rule {
     match app-id="com.nvim.edit"
     open-floating true
     default-column-width { fixed 850; }
