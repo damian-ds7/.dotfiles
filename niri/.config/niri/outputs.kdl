@@ -2,7 +2,7 @@ output "ASUSTek COMPUTER INC VG27A R7LMQS013728" {
     // room for the noctalia side bar (reserve_space = false)
     layout {
         struts {
-            left 44
+            top 44
         }
     }
     mode "2560x1440@119.998"

@@ -34,47 +34,21 @@ enabled = true
 [bar.top.monitor."VG240Y"]
 enabled = true
 
-[bar.side]
-position = "left"
-enabled = false
-auto_hide = false
-# niri struts keep tiles clear instead, so floating coords stay screen-relative
-reserve_space = false
-layer = "top"
-
-thickness = 44
-background_opacity = 0.7
-shadow = true
-contact_shadow = false
-panel_overlap = 1
-radius = 0
-concave_edge_corners = true
-radius_top_right = 12
-radius_bottom_right = 12
-margin_ends = 0
-margin_edge = 0
-padding = 14
-widget_spacing = 13
-scale = 1.1
-font_weight = 700
-font_family = ""
-
-capsule = false
-
-start = ["noctalia/umbriel-companion:bar", "workspaces", "media"]
-center = ["clock_side", "notifications"]
-end = ["tray", "network", "bluetooth", "volume", "battery"]
-
-[bar.side.monitor."VG27A"]
+[bar.top.monitor."VG27A"]
 enabled = true
+smart_auto_hide = false
+reserve_space = false
+margin_edge = 0
+margin_ends = 0
+radius_top_left = 0
+radius_top_right = 0
+radius_bottom_left = 20
+radius_bottom_right = 20
+concave_edge_corners = true
 
 [widget.clock_top]
 type = "clock"
 format = "{:%e %h %H:%M}"
-
-[widget.clock_side]
-type = "clock"
-format = "{:%e %h - %H:%M}"
 
 [widget.network]
 show_label = false
