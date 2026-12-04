@@ -139,6 +139,9 @@ menu:
       - key: "f"
         desc: Freeze window
         cmd: ~/.local/opt/wl-freeze/wl-freeze -a
+      - key: "t"
+        desc: Toggle touchpad
+        cmd: niri msg action toggle-touchpad
       - key: "i"
         desc: Toggle auto suspend (idle inhibitor)
         cmd: noctalia msg caffeine-toggle

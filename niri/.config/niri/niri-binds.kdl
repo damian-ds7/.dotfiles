@@ -69,6 +69,10 @@ binds {
     Mod+Shift+U { move-column-to-workspace-down; }
     Mod+Shift+I { move-column-to-workspace-up; }
 
+    // Move window to new workspace
+    Mod+Alt+K repeat=false { move-window-to-new-workspace-below; }
+    Mod+Alt+J repeat=false { move-window-to-new-workspace-above; }
+
     // Workspace via mouse wheel
     Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
     Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }

@@ -99,6 +99,16 @@ menu:
         desc: Center visible columns
         cmd: niri msg action center-visible-columns
 
+  - key: "w"
+    desc: Workspace
+    submenu:
+      - key: "j"
+        desc: Move window to new workspace below
+        cmd: niri msg action move-window-to-new-workspace-below
+      - key: "k"
+        desc: Move window to new workspace above
+        cmd: niri msg action move-window-to-new-workspace-above
+
   - key: "s"
     desc: Sidebar
     submenu:
