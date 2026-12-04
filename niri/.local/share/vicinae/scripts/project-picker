@@ -38,8 +38,7 @@ cmd=(kitty --title="$window_title" --app-id="$window_id" --directory="$full_path
 if [[ -f "$session_file" ]]; then
   cmd+=(--session="$session_file")
 else
-  # login shell so nvim gets the full environment (PATH etc.)
-  cmd+=(bash -l -c "exec $HOME/.local/bin/nvim")
+  cmd+=(bash -l -c "$HOME/.local/bin/nvim; exec ${SHELL:-bash} -l")
 fi
 
 cd "$full_path" || exit 1
