@@ -307,6 +307,13 @@ vim.keymap.set(
   { desc = "Shrink treesitter selection" }
 )
 
+local function open_tab_term()
+  vim.cmd "tab terminal"
+  vim.bo.buflisted = false
+  vim.b.tab_term = true
+  vim.cmd "startinsert"
+end
+
 if not vim.g.vscode then
   require("utils.term").setup()
 
@@ -336,6 +343,7 @@ if not vim.g.vscode then
     function() term.toggle_terminal { mode = "bottom", dir = vim.fn.expand "%:p:h" } end,
     { desc = "Bottom Term (file)" }
   )
+  map("n", "<leader>ot", open_tab_term, { desc = "Tab Term" })
 else
   local vscode = require "vscode"
   for _, lhs in ipairs { "<leader>ft", "<leader>fT", "<c-/>" } do
