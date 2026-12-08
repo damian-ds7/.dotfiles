@@ -2,7 +2,8 @@ return plugin {
   src = "catppuccin/nvim",
   name = "catppuccin",
   opts = {
-    transparent_background = true,
+    -- Neovide has no kitty behind it to show through
+    transparent_background = not vim.g.neovide,
     custom_highlights = function(colors)
       return {
         BufferLineSeparator = { fg = colors.base, bg = colors.base },

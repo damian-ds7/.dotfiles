@@ -6,7 +6,10 @@ return plugin {
   config = function(opts)
     local space = {
       function() return " " end,
-      color = { bg = "NONE", fg = "NONE" },
+      color = function()
+        local bg = vim.api.nvim_get_hl(0, { name = "Normal", link = false }).bg
+        return { bg = bg and string.format("#%06x", bg) or "NONE", fg = "NONE" }
+      end,
       padding = 0,
     }
 
@@ -244,13 +247,15 @@ return plugin {
     opts.sections = sections
 
     -- 'auto' paints sections black when the colorscheme has a transparent background and no
-    -- lualine theme of its own (vague, noctalia), keep them transparent instead. b and c also
-    -- cover y and x; the pills bring their own colors.
+    -- lualine theme of its own (vague, noctalia), give them the editor background instead:
+    -- NONE when transparent (kitty), the theme's own in Neovide. Not NONE there, it falls back
+    -- to StatusLine, a strip. b and c also cover y and x; the pills bring their own colors.
     opts.options.theme = function()
       local theme = require("lualine.utils.loader").load_theme "auto"
+      local bg = hl_color("Normal", "bg", "NONE")
       for _, m in pairs(theme) do
-        if m.b then m.b.bg = "NONE" end
-        if m.c then m.c.bg = "NONE" end
+        if m.b then m.b.bg = bg end
+        if m.c then m.c.bg = bg end
       end
       return theme
     end

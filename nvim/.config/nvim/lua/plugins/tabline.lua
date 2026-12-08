@@ -11,7 +11,9 @@ return plugin {
     end
 
     local function set_pill_highlights()
-      local fill_bg = hl_color("TabLineFill", "bg", "NONE")
+      -- The editor background, not TabLineFill: with transparency off (Neovide) that is a
+      -- strip behind the pills, and NONE would fall back to it
+      local fill_bg = hl_color("Normal", "bg", "NONE")
       local active_bg = hl_color("Pmenu", "bg", "#45475a")
       local inactive_bg = hl_color("CursorLine", "bg", "#313244")
       local active_fg = hl_color("Normal", "fg", "#cdd6f4")

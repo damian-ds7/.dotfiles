@@ -2,7 +2,8 @@ return plugin {
   src = "vague-theme/vague.nvim",
   name = "vague",
   opts = {
-    transparent = true,
+    -- Neovide has no kitty behind it to show through
+    transparent = not vim.g.neovide,
     bold = true,
     italic = true,
     colors = {

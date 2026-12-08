@@ -367,3 +367,27 @@ else
   )
   vim.keymap.set("n", "<S-l>", function() vscode.call "workbench.action.nextEditor" end)
 end
+
+if vim.g.neovide then
+  map({ "n", "i", "t" }, "<M-L>", "<cmd>tabnext<cr>", { desc = "Next Tab" })
+  map({ "n", "i", "t" }, "<M-H>", "<cmd>tabprevious<cr>", { desc = "Prev Tab" })
+  map({ "n", "i", "t" }, "<M-s>c", open_tab_term, { desc = "New Tab Term" })
+  map({ "n", "i", "t" }, "<M-s>x", function()
+    if vim.fn.tabpagenr "$" == 1 then
+      vim.notify("Cannot close last tab", vim.log.levels.WARN)
+      return
+    end
+    -- wipe tab terminals so their shells don't linger as hidden buffers
+    local bufs = {}
+    for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+      local buf = vim.api.nvim_win_get_buf(win)
+      if vim.b[buf].tab_term then table.insert(bufs, buf) end
+    end
+    vim.cmd "tabclose"
+    for _, buf in ipairs(bufs) do
+      if vim.api.nvim_buf_is_valid(buf) and #vim.fn.win_findbuf(buf) == 0 then
+        vim.api.nvim_buf_delete(buf, { force = true })
+      end
+    end
+  end, { desc = "Close Tab" })
+end

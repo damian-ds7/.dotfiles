@@ -27,8 +27,9 @@ for group in pairs(vim.api.nvim_get_hl(0, {})) do
   end
 end
 
--- Transparent background, like the catppuccin and vague setups
-for _, group in ipairs {
+-- Transparent background, like the catppuccin and vague setups. Not in Neovide: it has
+-- no kitty behind it to show through.
+for _, group in ipairs(vim.g.neovide and {} or {
   "Normal",
   "NormalNC",
   "SignColumn",
@@ -39,6 +40,6 @@ for _, group in ipairs {
   "EndOfBuffer",
   "StatusLine",
   "StatusLineNC",
-} do
+}) do
   clear_bg(group)
 end

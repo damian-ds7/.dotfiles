@@ -42,7 +42,7 @@ menu:
         cmd: nautilus
       - key: "n"
         desc: Neovim
-        cmd: gtk-launch neovim
+        cmd: neovide
       - key: "i"
         desc: IntelliJ IDEA
         cmd: ~/.local/share/JetBrains/Toolbox/apps/intellij-idea/bin/idea -Dawt.toolkit.name=WLToolkit
