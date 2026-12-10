@@ -62,10 +62,12 @@ function M.setup()
   )
   vim.keymap.set(
     "n",
-    "<leader>qd",
+    "<leader>qD",
     function() sessions.delete() end,
     { desc = "Delete Session" }
   )
+  vim.keymap.set("n", "<leader>qd", "<Cmd>detach<CR>", { desc = "Detach UI" })
+  vim.keymap.set("n", "<leader>qc", "<Cmd>connect<CR>", { desc = "Connect to Server" })
   vim.keymap.set(
     "n",
     "<leader>R",
