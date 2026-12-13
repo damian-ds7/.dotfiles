@@ -33,13 +33,13 @@ menu:
         cmd: kitty
       - key: "b"
         desc: Browser (Zen)
-        cmd: ~/.local/bin/focus-or-spawn zen-twilight ~/Downloads/zen/zen
+        cmd: ~/.local/bin/focus-or-spawn zen-twilight zen-twilight
       - key: "B"
         desc: Browser (Zen - Private Window)
-        cmd: ~/.local/bin/zen --private-window
+        cmd: zen-twilight --private-window
       - key: "e"
-        desc: Files (Nautilus)
-        cmd: nautilus
+        desc: Files
+        cmd: xdg-open ~
       - key: "n"
         desc: Neovim
         cmd: neovide

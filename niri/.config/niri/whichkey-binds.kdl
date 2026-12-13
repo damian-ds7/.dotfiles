@@ -50,7 +50,7 @@ binds {
 
     // Apps submenu (a)
     Mod+A hotkey-overlay-title="Which-key: Apps" {
-        spawn "~/.cargo/bin/wlr-which-key" "--initial-keys" "a";
+        spawn "wlr-which-key" "--initial-keys" "a";
     }
 
     // System submenu (s)
