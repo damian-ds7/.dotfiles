@@ -167,6 +167,30 @@ if [[ $RUN_RESTORE -eq 1 ]]; then
   fi
 fi
 
+check_deps() {
+  local deps_file="$REPO_ROOT/deps" module name cmds cmd missing found=0
+  local -A deps=()
+  [[ -f $deps_file ]] || return 0
+  while IFS=: read -r name cmds; do
+    [[ $name == \#* || -z $name ]] || deps[$name]=$cmds
+  done <"$deps_file"
+  for module in "${MODULES[@]}"; do
+    missing=()
+    for cmd in ${deps[$module]-}; do
+      command -v "$cmd" >/dev/null 2>&1 || missing+=("$cmd")
+    done
+    if ((${#missing[@]})); then
+      ((found++)) || echo "Missing programs:"
+      printf '  %-10s %s\n' "$module" "${missing[*]}"
+    fi
+  done
+  return 0
+}
+
+if [[ $STOW_ACTION != "-D" ]]; then
+  check_deps
+fi
+
 THEME_SCRIPT="$REPO_ROOT/scripts/.local/bin/theme-apply"
 if [[ $DRY_RUN -eq 0 && -z "$STOW_ACTION" && -x "$THEME_SCRIPT" ]]; then
   echo "Initializing themes..."

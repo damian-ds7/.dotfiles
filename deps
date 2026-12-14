@@ -1,0 +1,17 @@
+# Commands each module's configs and scripts expect, one module per line:
+#   <module>: <command> <command> ...
+
+atuin: atuin
+bat: bat
+code: code
+ghostty: ghostty
+git: git delta gh lazygit
+kanata: kanata
+kitty: kitty tmux
+lsd: lsd
+niri: niri noctalia vicinae wlr-which-key xwayland-satellite jq notify-send wpctl brightnessctl playerctl wl-copy grim
+nvim: nvim git rg fd make gcc tree-sitter
+opencode: opencode
+scripts: wl-copy wl-paste wtype dconf
+tmux: tmux git
+zsh: zsh fzf zoxide atuin direnv lsd bat gum
