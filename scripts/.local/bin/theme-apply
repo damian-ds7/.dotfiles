@@ -155,7 +155,7 @@ if [[ $only != "$NOCTALIA_SCHEME" ]]; then
   write_state scheme "$scheme"
   write_state mode "$mode"
   apply_gtk
-  killall -q -SIGUSR1 zsh &
+  command -v killall >/dev/null && killall -q -SIGUSR1 zsh &
 fi
 
 for ((i = 0; i < ${#targets[@]}; i += 3)); do

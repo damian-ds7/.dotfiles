@@ -117,6 +117,32 @@ if [[ $DRY_RUN -eq 1 ]]; then
   echo "Running stow in dry-run mode"
 fi
 
+# Stow "folds" a missing target dir into one symlink to the repo, so anything an
+# app later writes there lands in the repo. Create shared dirs (everything under
+# .local except app code in .local/opt/*, and .config/systemd) as real dirs
+# first, unfolding any that an earlier stow already folded.
+prepare_dirs() {
+  local module=$1 rel target
+  mkdir -p "$HOME/.config" "$HOME/.local"
+  while IFS= read -r -d '' rel; do
+    rel=${rel#"$module"/}
+    [[ $rel == .local/opt/* ]] && continue
+    target="$HOME/$rel"
+    if [[ -L $target && $(realpath -m "$target") == "$REPO_ROOT/$module/$rel" ]]; then
+      echo "Unfolding $target"
+      rm "$target"
+    fi
+    mkdir -p "$target"
+  done < <(cd "$REPO_ROOT" && find "$module" -mindepth 2 -maxdepth 3 -type d \
+    \( -path "$module/.local/*" -o -path "$module/.config/systemd*" \) -print0)
+}
+
+if [[ $DRY_RUN -eq 0 && $STOW_ACTION != "-D" ]]; then
+  for module in "${MODULES[@]}"; do
+    prepare_dirs "$module"
+  done
+fi
+
 echo "Running: stow ${STOW_ARGS[*]} ${MODULES[*]}"
 set -x
 stow "${STOW_ARGS[@]}" "${MODULES[@]}"

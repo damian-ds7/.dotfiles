@@ -9,4 +9,4 @@ MODE="${2?Error: MODE (argument 2) is required}"
   ln -sf "$SCHEME/$MODE" current-theme
 )
 
-killall -q -SIGUSR2 ghostty
+if command -v killall >/dev/null; then killall -q -SIGUSR2 ghostty; fi
