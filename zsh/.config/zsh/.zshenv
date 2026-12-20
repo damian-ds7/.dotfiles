@@ -1,3 +1,5 @@
+typeset -U path PATH
+
 source "$HOME/.profile"
 
 # Cache Directory
